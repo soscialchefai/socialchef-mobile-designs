@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #f3ece0;
+      --bg-secondary: #faf6ed;
+      --bg-elevated: #e0d7c7;
+      --gold-primary: #1a4d3a;
+      --gold-light: #2d6b52;
+      --bronze: #8B5A2B;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4a4a4a;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(139, 90, 43, 0.15);
+      --glass-bg: rgba(250, 246, 237, 0.85);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    /* Month Selector */
+    .month-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      margin-bottom: 20px;
+    }
+    
+    .month-nav {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--gold-primary);
+    }
+    
+    .current-month {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    /* Calendar */
+    .calendar {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      margin: 0 20px 20px;
+      padding: 16px;
+    }
+    
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    
+    .weekday {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 0;
+    }
+    
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    
+    .day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      position: relative;
+    }
+    
+    .day.other-month {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+    
+    .day.today {
+      background: var(--gold-primary);
+      color: white;
+    }
+    
+    .day.selected {
+      background: var(--gold-light);
+      color: white;
+    }
+    
+    .day.has-posts::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bronze);
+      position: absolute;
+      bottom: 6px;
+    }
+    
+    .day.today.has-posts::after,
+    .day.selected.has-posts::after {
+      background: white;
+    }
+    
+    .day.has-multiple::after {
+      width: 14px;
+      height: 6px;
+      border-radius: 3px;
+    }
+    
+    /* View Toggle */
+    .view-toggle {
+      display: flex;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      padding: 4px;
+      margin: 0 20px 16px;
+    }
+    
+    .view-btn {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .view-btn.active {
+      background: var(--gold-primary);
+      color: white;
+    }
+    
+    /* Day Details */
+    .day-details {
+      padding: 0 20px;
+      padding-bottom: 120px;
+    }
+    
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .day-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .add-post-btn {
+      padding: 8px 14px;
+      background: var(--gold-primary);
+      color: white;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    /* Time Slot */
+    .time-slot {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .time-label {
+      width: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding-top: 16px;
+    }
+    
+    .slot-card {
+      flex: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      border-left: 4px solid var(--gold-primary);
+    }
+    
+    .slot-card.instagram {
+      border-left-color: #dd2a7b;
+    }
+    
+    .slot-card.facebook {
+      border-left-color: #1877f2;
+    }
+    
+    .slot-card.tiktok {
+      border-left-color: #000;
+    }
+    
+    .slot-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    
+    .slot-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .slot-platform {
+      font-size: 14px;
+    }
+    
+    .slot-venue {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    /* Empty Slot */
+    .empty-slot {
+      flex: 1;
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .empty-icon {
+      font-size: 24px;
+      opacity: 0.5;
+    }
+    
+    .empty-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    /* Best Times Badge */
+    .best-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: rgba(30, 122, 61, 0.1);
+      color: #1e7a3d;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 375px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px 34px;
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+    
+    .nav-item.active {
+      color: var(--gold-primary);
+    }
+    
+    .nav-icon {
+      font-size: 24px;
+    }
+    
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 100px;
+      right: calc(50% - 187px + 20px);
+      width: 56px;
+      height: 56px;
+      background: var(--gold-primary);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      box-shadow: 0 4px 20px rgba(26, 77, 58, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <h1>Schedule</h1>
+    <div class="header-actions">
+      <div class="icon-btn">📊</div>
+      <div class="icon-btn">⚙️</div>
+    </div>
+  </div>
+  
+  <!-- Month Selector -->
+  <div class="month-selector">
+    <div class="month-nav">←</div>
+    <div class="current-month">February 2025</div>
+    <div class="month-nav">→</div>
+  </div>
+  
+  <!-- Calendar -->
+  <div class="calendar">
+    <div class="weekdays">
+      <div class="weekday">S</div>
+      <div class="weekday">M</div>
+      <div class="weekday">T</div>
+      <div class="weekday">W</div>
+      <div class="weekday">T</div>
+      <div class="weekday">F</div>
+      <div class="weekday">S</div>
+    </div>
+    <div class="days">
+      <div class="day other-month">26</div>
+      <div class="day other-month">27</div>
+      <div class="day other-month">28</div>
+      <div class="day other-month">29</div>
+      <div class="day other-month">30</div>
+      <div class="day other-month">31</div>
+      <div class="day">1</div>
+      
+      <div class="day">2</div>
+      <div class="day has-posts">3</div>
+      <div class="day">4</div>
+      <div class="day has-posts">5</div>
+      <div class="day">6</div>
+      <div class="day has-multiple">7</div>
+      <div class="day">8</div>
+      
+      <div class="day">9</div>
+      <div class="day has-posts">10</div>
+      <div class="day today has-posts">11</div>
+      <div class="day selected has-multiple">12</div>
+      <div class="day">13</div>
+      <div class="day has-posts">14</div>
+      <div class="day">15</div>
+      
+      <div class="day">16</div>
+      <div class="day">17</div>
+      <div class="day has-posts">18</div>
+      <div class="day">19</div>
+      <div class="day has-posts">20</div>
+      <div class="day has-multiple">21</div>
+      <div class="day">22</div>
+      
+      <div class="day">23</div>
+      <div class="day">24</div>
+      <div class="day has-posts">25</div>
+      <div class="day">26</div>
+      <div class="day">27</div>
+      <div class="day has-posts">28</div>
+      <div class="day other-month">1</div>
+    </div>
+  </div>
+  
+  <!-- View Toggle -->
+  <div class="view-toggle">
+    <div class="view-btn active">Day</div>
+    <div class="view-btn">Week</div>
+    <div class="view-btn">Month</div>
+  </div>
+  
+  <!-- Day Details -->
+  <div class="day-details">
+    <div class="day-header">
+      <div class="day-title">Wed, Feb 12</div>
+      <div class="add-post-btn">+ Add Post</div>
+    </div>
+    
+    <div class="time-slot">
+      <div class="time-label">12:00<span class="best-time">✨ Best</span></div>
+      <div class="slot-card instagram">
+        <div class="slot-title">Lunch Special Promo 🥗</div>
+        <div class="slot-meta">
+          <span class="slot-platform">📷</span>
+          <span class="slot-venue">Bella Vista</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="time-slot">
+      <div class="time-label">15:00</div>
+      <div class="empty-slot">
+        <span class="empty-icon">+</span>
+        <span class="empty-text">Schedule a post</span>
+      </div>
+    </div>
+    
+    <div class="time-slot">
+      <div class="time-label">18:00<span class="best-time">✨ Best</span></div>
+      <div class="slot-card facebook">
+        <div class="slot-title">Chef's Special Pasta 🍝</div>
+        <div class="slot-meta">
+          <span class="slot-platform">📘</span>
+          <span class="slot-venue">Bella Vista</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="time-slot">
+      <div class="time-label">20:00</div>
+      <div class="slot-card tiktok">
+        <div class="slot-title">Kitchen Tour Video 🎬</div>
+        <div class="slot-meta">
+          <span class="slot-platform">🎵</span>
+          <span class="slot-venue">Bella Vista</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- FAB -->
+  <div class="fab">+</div>
+  
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📝</span>
+      <span>Posts</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">📅</span>
+      <span>Schedule</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🍽️</span>
+      <span>Venues</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </div>
+</body>
+</html>

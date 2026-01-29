@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Subscription (Dark)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #0d0d0d;
+      --bg-secondary: #1a1a1a;
+      --bg-card: #141414;
+      --gold-primary: #c9a55c;
+      --gold-light: #dbb978;
+      --gold-dim: rgba(201, 165, 92, 0.15);
+      --emerald: #2d8a6e;
+      --emerald-dim: rgba(45, 138, 110, 0.2);
+      --text-primary: #f5f5f5;
+      --text-secondary: #a8a8a8;
+      --text-muted: #666666;
+      --border-color: rgba(201, 165, 92, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+    }
+    
+    body {
+      font-family: 'Outfit', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      position: relative;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+    
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .back-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    .header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+    
+    .content {
+      padding: 0 20px;
+      padding-bottom: 40px;
+    }
+    
+    /* Current Plan */
+    .current-plan {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      border-radius: 20px;
+      padding: 24px;
+      color: #0d0d0d;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .current-plan::before {
+      content: '✨';
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 48px;
+      opacity: 0.2;
+    }
+    
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(13, 13, 13, 0.15);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    
+    .plan-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    
+    .plan-price {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    
+    .plan-price span {
+      font-size: 32px;
+      font-weight: 600;
+    }
+    
+    .plan-stats {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .plan-stat {
+      text-align: center;
+    }
+    
+    .plan-stat-value {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .plan-stat-label {
+      font-size: 11px;
+      opacity: 0.75;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .renewal-info {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(13, 13, 13, 0.15);
+      font-size: 13px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+    
+    /* Plan Cards */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    
+    .plans-container {
+      margin-bottom: 24px;
+    }
+    
+    .plan-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    
+    .plan-card.recommended {
+      border-color: var(--gold-primary);
+    }
+    
+    .plan-card.current {
+      border-color: var(--gold-light);
+      background: var(--gold-dim);
+    }
+    
+    .recommended-badge {
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      padding: 4px 12px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      color: #0d0d0d;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    
+    .plan-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+    
+    .plan-cost {
+      text-align: right;
+    }
+    
+    .plan-amount {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+    
+    .plan-period {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    
+    .plan-features {
+      margin-bottom: 16px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+    
+    .feature-check {
+      color: var(--gold-primary);
+      font-size: 16px;
+    }
+    
+    .feature-item.disabled {
+      color: var(--text-muted);
+    }
+    
+    .feature-item.disabled .feature-check {
+      color: var(--text-muted);
+    }
+    
+    .plan-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .plan-btn.primary {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      color: #0d0d0d;
+    }
+    
+    .plan-btn.secondary {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    
+    .plan-btn.current {
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    
+    /* Manage Links */
+    .manage-links {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    
+    .manage-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .manage-item:last-child {
+      border-bottom: none;
+    }
+    
+    .manage-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-right: 12px;
+    }
+    
+    .manage-label {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .manage-arrow {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <button class="back-btn">←</button>
+    <h1>Subscription</h1>
+  </div>
+  
+  <div class="content">
+    <!-- Current Plan -->
+    <div class="current-plan">
+      <div class="plan-badge">✨ Your Plan</div>
+      <div class="plan-name">Pro Plan</div>
+      <div class="plan-price"><span>$29</span>/month</div>
+      <div class="plan-stats">
+        <div class="plan-stat">
+          <div class="plan-stat-value">∞</div>
+          <div class="plan-stat-label">Posts</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-value">5</div>
+          <div class="plan-stat-label">Venues</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-value">4</div>
+          <div class="plan-stat-label">Platforms</div>
+        </div>
+      </div>
+      <div class="renewal-info">📅 Renews Feb 28, 2025</div>
+    </div>
+    
+    <!-- Available Plans -->
+    <div class="section-title">Available Plans</div>
+    <div class="plans-container">
+      <!-- Free Plan -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-title">Starter</div>
+          <div class="plan-cost">
+            <div class="plan-amount">Free</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><span class="feature-check">✓</span> 1 venue</div>
+          <div class="feature-item"><span class="feature-check">✓</span> 10 posts/month</div>
+          <div class="feature-item"><span class="feature-check">✓</span> 2 platforms</div>
+          <div class="feature-item disabled"><span class="feature-check">✗</span> AI content generation</div>
+          <div class="feature-item disabled"><span class="feature-check">✗</span> Analytics</div>
+        </div>
+        <button class="plan-btn secondary">Downgrade</button>
+      </div>
+      
+      <!-- Pro Plan -->
+      <div class="plan-card current">
+        <div class="plan-header">
+          <div class="plan-title">Pro</div>
+          <div class="plan-cost">
+            <div class="plan-amount">$29</div>
+            <div class="plan-period">/month</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><span class="feature-check">✓</span> Up to 5 venues</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Unlimited posts</div>
+          <div class="feature-item"><span class="feature-check">✓</span> All platforms</div>
+          <div class="feature-item"><span class="feature-check">✓</span> AI content generation</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Basic analytics</div>
+        </div>
+        <button class="plan-btn current">Current Plan</button>
+      </div>
+      
+      <!-- Business Plan -->
+      <div class="plan-card recommended">
+        <div class="recommended-badge">Best Value</div>
+        <div class="plan-header">
+          <div class="plan-title">Business</div>
+          <div class="plan-cost">
+            <div class="plan-amount">$79</div>
+            <div class="plan-period">/month</div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="feature-item"><span class="feature-check">✓</span> Unlimited venues</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Unlimited posts</div>
+          <div class="feature-item"><span class="feature-check">✓</span> All platforms + API</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Advanced AI features</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Full analytics suite</div>
+          <div class="feature-item"><span class="feature-check">✓</span> Priority support</div>
+        </div>
+        <button class="plan-btn primary">Upgrade Now</button>
+      </div>
+    </div>
+    
+    <!-- Manage -->
+    <div class="section-title">Manage Subscription</div>
+    <div class="manage-links">
+      <div class="manage-item">
+        <div class="manage-icon">💳</div>
+        <div class="manage-label">Payment Method</div>
+        <span class="manage-arrow">→</span>
+      </div>
+      <div class="manage-item">
+        <div class="manage-icon">📄</div>
+        <div class="manage-label">Billing History</div>
+        <span class="manage-arrow">→</span>
+      </div>
+      <div class="manage-item">
+        <div class="manage-icon">🎁</div>
+        <div class="manage-label">Redeem Promo Code</div>
+        <span class="manage-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

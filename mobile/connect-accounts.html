@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Connect Accounts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #f3ece0;
+      --bg-secondary: #faf6ed;
+      --bg-elevated: #e0d7c7;
+      --gold-primary: #1a4d3a;
+      --gold-light: #2d6b52;
+      --bronze: #8B5A2B;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4a4a4a;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(139, 90, 43, 0.15);
+      --glass-bg: rgba(250, 246, 237, 0.85);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .back-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .content {
+      padding: 0 20px;
+      padding-bottom: 120px;
+    }
+    
+    /* Intro Card */
+    .intro-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    .intro-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .intro-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    /* Section */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    
+    /* Platform Cards */
+    .platform-list {
+      margin-bottom: 24px;
+    }
+    
+    .platform-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    
+    .platform-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    
+    .platform-logo.instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    
+    .platform-logo.facebook {
+      background: #1877f2;
+    }
+    
+    .platform-logo.tiktok {
+      background: #000;
+    }
+    
+    .platform-logo.x {
+      background: #000;
+    }
+    
+    .platform-logo.linkedin {
+      background: #0077b5;
+    }
+    
+    .platform-info {
+      flex: 1;
+    }
+    
+    .platform-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+    
+    .platform-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    .platform-account {
+      font-size: 12px;
+      color: var(--gold-primary);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    
+    .platform-action {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .platform-action.connect {
+      background: var(--gold-primary);
+      color: white;
+    }
+    
+    .platform-action.connected {
+      background: rgba(30, 122, 61, 0.12);
+      color: #1e7a3d;
+    }
+    
+    .platform-action.disconnect {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    
+    /* Connected Account Card */
+    .connected-card {
+      background: var(--bg-secondary);
+      border: 2px solid rgba(30, 122, 61, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    
+    .connected-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    
+    .connected-stats {
+      display: flex;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .connected-stat {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .connected-stat span {
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+    
+    .connected-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    
+    .action-link {
+      font-size: 12px;
+      color: var(--gold-primary);
+      font-weight: 500;
+    }
+    
+    .action-link.danger {
+      color: #dc3545;
+    }
+    
+    /* Benefits Card */
+    .benefits-card {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      border-radius: 16px;
+      padding: 20px;
+      color: white;
+      margin-top: 24px;
+    }
+    
+    .benefits-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      opacity: 0.95;
+    }
+    
+    .benefit-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 375px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px 34px;
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+    
+    .nav-item.active {
+      color: var(--gold-primary);
+    }
+    
+    .nav-icon {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <button class="back-btn">←</button>
+    <h1>Connect Accounts</h1>
+  </div>
+  
+  <div class="content">
+    <!-- Intro -->
+    <div class="intro-card">
+      <div class="intro-icon">🔗</div>
+      <div class="intro-title">Link Your Social Media</div>
+      <div class="intro-text">Connect your accounts to post directly, track performance, and grow your audience across all platforms.</div>
+    </div>
+    
+    <!-- Connected Accounts -->
+    <div class="section-title">Connected (3)</div>
+    <div class="platform-list">
+      <div class="connected-card">
+        <div class="connected-header">
+          <div class="platform-logo instagram">📷</div>
+          <div class="platform-info">
+            <div class="platform-name">Instagram</div>
+            <div class="platform-account">@bellavista_restaurant</div>
+          </div>
+          <span class="platform-action connected">✓ Connected</span>
+        </div>
+        <div class="connected-stats">
+          <div class="connected-stat">👥 <span>12.4K</span> followers</div>
+          <div class="connected-stat">📝 <span>18</span> posts</div>
+        </div>
+        <div class="connected-actions">
+          <span class="action-link">Refresh Token</span>
+          <span class="action-link danger">Disconnect</span>
+        </div>
+      </div>
+      
+      <div class="connected-card">
+        <div class="connected-header">
+          <div class="platform-logo facebook">📘</div>
+          <div class="platform-info">
+            <div class="platform-name">Facebook</div>
+            <div class="platform-account">Bella Vista Restaurant</div>
+          </div>
+          <span class="platform-action connected">✓ Connected</span>
+        </div>
+        <div class="connected-stats">
+          <div class="connected-stat">👥 <span>8.2K</span> followers</div>
+          <div class="connected-stat">📝 <span>24</span> posts</div>
+        </div>
+        <div class="connected-actions">
+          <span class="action-link">Refresh Token</span>
+          <span class="action-link danger">Disconnect</span>
+        </div>
+      </div>
+      
+      <div class="connected-card">
+        <div class="connected-header">
+          <div class="platform-logo tiktok">🎵</div>
+          <div class="platform-info">
+            <div class="platform-name">TikTok</div>
+            <div class="platform-account">@bellavista_eats</div>
+          </div>
+          <span class="platform-action connected">✓ Connected</span>
+        </div>
+        <div class="connected-stats">
+          <div class="connected-stat">👥 <span>3.1K</span> followers</div>
+          <div class="connected-stat">📝 <span>8</span> posts</div>
+        </div>
+        <div class="connected-actions">
+          <span class="action-link">Refresh Token</span>
+          <span class="action-link danger">Disconnect</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Available -->
+    <div class="section-title">Available to Connect</div>
+    <div class="platform-list">
+      <div class="platform-card">
+        <div class="platform-logo x">𝕏</div>
+        <div class="platform-info">
+          <div class="platform-name">X (Twitter)</div>
+          <div class="platform-desc">Share updates & engage followers</div>
+        </div>
+        <span class="platform-action connect">Connect</span>
+      </div>
+      
+      <div class="platform-card">
+        <div class="platform-logo linkedin">💼</div>
+        <div class="platform-info">
+          <div class="platform-name">LinkedIn</div>
+          <div class="platform-desc">Professional business updates</div>
+        </div>
+        <span class="platform-action connect">Connect</span>
+      </div>
+    </div>
+    
+    <!-- Benefits -->
+    <div class="benefits-card">
+      <div class="benefits-title">Why Connect All Platforms?</div>
+      <div class="benefit-item">✓ One post, all platforms instantly</div>
+      <div class="benefit-item">✓ Unified analytics dashboard</div>
+      <div class="benefit-item">✓ AI-optimized timing for each</div>
+      <div class="benefit-item">✓ Cross-platform engagement tracking</div>
+    </div>
+  </div>
+  
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📝</span>
+      <span>Posts</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📅</span>
+      <span>Schedule</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🍽️</span>
+      <span>Venues</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </div>
+</body>
+</html>

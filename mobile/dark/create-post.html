@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Create Post (Dark)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #0d0d0d;
+      --bg-secondary: #1a1a1a;
+      --bg-card: #141414;
+      --gold-primary: #c9a55c;
+      --gold-light: #dbb978;
+      --gold-dim: rgba(201, 165, 92, 0.15);
+      --emerald: #2d8a6e;
+      --emerald-dim: rgba(45, 138, 110, 0.2);
+      --text-primary: #f5f5f5;
+      --text-secondary: #a8a8a8;
+      --text-muted: #666666;
+      --border-color: rgba(201, 165, 92, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+    }
+    
+    body {
+      font-family: 'Outfit', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .back-btn {
+      font-size: 24px;
+      color: var(--gold-primary);
+    }
+    
+    .header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+    
+    .next-btn {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      color: #0d0d0d;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .content {
+      padding: 20px;
+      padding-bottom: 100px;
+    }
+    
+    /* Mode Selector */
+    .mode-selector {
+      display: flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    
+    .mode-btn {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      color: #0d0d0d;
+    }
+    
+    /* Image Upload Area */
+    .image-upload {
+      aspect-ratio: 1;
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .image-upload-placeholder {
+      text-align: center;
+    }
+    
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    
+    .upload-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    
+    .upload-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    
+    /* Menu Item Selector */
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .menu-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .menu-item-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      flex-shrink: 0;
+    }
+    
+    .menu-item-info {
+      flex: 1;
+    }
+    
+    .menu-item-name {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    
+    .menu-item-price {
+      font-size: 14px;
+      color: var(--gold-primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .menu-item-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    
+    .menu-item-select {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .menu-item-select.selected {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      border-color: var(--gold-primary);
+      color: #0d0d0d;
+    }
+    
+    /* AI Context Input */
+    .context-input {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    
+    .context-input textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--text-primary);
+      resize: none;
+      min-height: 80px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+    }
+    
+    .context-input textarea::placeholder {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+    
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    
+    /* Platform Selector */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .platform-chip {
+      padding: 12px 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    .platform-chip.selected {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      border-color: var(--gold-primary);
+      color: #0d0d0d;
+    }
+    
+    .platform-icon {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    
+    /* Generate Button */
+    .generate-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      border: none;
+      border-radius: 14px;
+      color: #0d0d0d;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    
+    .generate-btn span {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <div class="back-btn">←</div>
+    <div class="header-title">Create Post</div>
+    <div class="next-btn">Next</div>
+  </div>
+  
+  <div class="content">
+    <!-- Mode Selector -->
+    <div class="mode-selector">
+      <div class="mode-btn active">✨ Easy Mode</div>
+      <div class="mode-btn">🎨 Advanced</div>
+    </div>
+    
+    <!-- Image Upload -->
+    <div class="image-upload">
+      <div class="image-upload-placeholder">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text">Add Photo or Generate</div>
+        <div class="upload-hint">Tap to upload or AI generate</div>
+      </div>
+    </div>
+    
+    <!-- Menu Item -->
+    <div class="section-label">Select Menu Item</div>
+    <div class="menu-item-card">
+      <div class="menu-item-image"></div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Truffle Risotto</div>
+        <div class="menu-item-price">$28</div>
+        <div class="menu-item-desc">Arborio rice, black truffle, parmesan</div>
+      </div>
+      <div class="menu-item-select selected">✓</div>
+    </div>
+    
+    <!-- AI Context -->
+    <div class="section-label">Add Context (Optional)</div>
+    <div class="context-input">
+      <textarea placeholder="E.g., Weekend special, Valentine's Day, Happy Hour promotion..."></textarea>
+      <div class="char-count">0/200</div>
+    </div>
+    
+    <!-- Platforms -->
+    <div class="section-label">Post To</div>
+    <div class="platforms-grid">
+      <div class="platform-chip selected">
+        <span class="platform-icon">📷</span>
+        Instagram
+      </div>
+      <div class="platform-chip selected">
+        <span class="platform-icon">📘</span>
+        Facebook
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">🎵</span>
+        TikTok
+      </div>
+      <div class="platform-chip">
+        <span class="platform-icon">𝕏</span>
+        X
+      </div>
+    </div>
+    
+    <!-- Generate Button -->
+    <button class="generate-btn">
+      <span>✨</span> Generate with AI
+    </button>
+  </div>
+</body>
+</html>

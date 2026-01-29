@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #f3ece0;
+      --bg-secondary: #faf6ed;
+      --bg-elevated: #e0d7c7;
+      --gold-primary: #1a4d3a;
+      --gold-light: #2d6b52;
+      --bronze: #8B5A2B;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4a4a4a;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(139, 90, 43, 0.15);
+      --glass-bg: rgba(250, 246, 237, 0.85);
+      --danger: #dc3545;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .content {
+      padding: 0 20px;
+      padding-bottom: 120px;
+    }
+    
+    /* Profile Card */
+    .profile-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: white;
+      position: relative;
+    }
+    
+    .avatar-edit {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 28px;
+      height: 28px;
+      background: var(--bronze);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border: 3px solid var(--bg-secondary);
+    }
+    
+    .profile-info {
+      flex: 1;
+    }
+    
+    .profile-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .profile-email {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    
+    .profile-plan {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      background: var(--gold-primary);
+      color: white;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    /* Settings Section */
+    .settings-section {
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    
+    .settings-group {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    
+    .settings-item {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+    
+    .settings-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(26, 77, 58, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-right: 14px;
+    }
+    
+    .settings-icon.bronze {
+      background: rgba(139, 90, 43, 0.1);
+    }
+    
+    .settings-icon.danger {
+      background: rgba(220, 53, 69, 0.1);
+    }
+    
+    .settings-content {
+      flex: 1;
+    }
+    
+    .settings-label {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    
+    .settings-sublabel {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    
+    .settings-value {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-right: 8px;
+    }
+    
+    .settings-arrow {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    
+    /* Toggle Switch */
+    .toggle {
+      width: 50px;
+      height: 30px;
+      background: var(--border-color);
+      border-radius: 15px;
+      position: relative;
+      transition: background 0.2s;
+    }
+    
+    .toggle.active {
+      background: var(--gold-primary);
+    }
+    
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: white;
+      border-radius: 13px;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .toggle.active::after {
+      transform: translateX(20px);
+    }
+    
+    /* Connected Platforms */
+    .platform-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .platform-item:last-child {
+      border-bottom: none;
+    }
+    
+    .platform-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-right: 14px;
+    }
+    
+    .platform-logo.instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    
+    .platform-logo.facebook {
+      background: #1877f2;
+    }
+    
+    .platform-logo.tiktok {
+      background: #000;
+    }
+    
+    .platform-logo.x {
+      background: #000;
+    }
+    
+    .platform-info {
+      flex: 1;
+    }
+    
+    .platform-name {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    
+    .platform-account {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    .platform-status {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .platform-status.connected {
+      background: rgba(30, 122, 61, 0.1);
+      color: #1e7a3d;
+    }
+    
+    .platform-status.connect {
+      background: var(--gold-primary);
+      color: white;
+    }
+    
+    /* Danger Item */
+    .settings-item.danger .settings-label {
+      color: var(--danger);
+    }
+    
+    /* Version Info */
+    .version-info {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    .version-info .version {
+      font-weight: 500;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 375px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px 34px;
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+    
+    .nav-item.active {
+      color: var(--gold-primary);
+    }
+    
+    .nav-icon {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <h1>Settings</h1>
+  </div>
+  
+  <div class="content">
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-avatar">
+        👨‍🍳
+        <div class="avatar-edit">📷</div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Marco Rossi</div>
+        <div class="profile-email">marco@bellavista.com</div>
+        <div class="profile-plan">✨ Pro Plan</div>
+      </div>
+      <span class="settings-arrow">→</span>
+    </div>
+    
+    <!-- Connected Platforms -->
+    <div class="settings-section">
+      <div class="section-title">Connected Platforms</div>
+      <div class="settings-group">
+        <div class="platform-item">
+          <div class="platform-logo instagram">📷</div>
+          <div class="platform-info">
+            <div class="platform-name">Instagram</div>
+            <div class="platform-account">@bellavista_restaurant</div>
+          </div>
+          <span class="platform-status connected">Connected</span>
+        </div>
+        <div class="platform-item">
+          <div class="platform-logo facebook">📘</div>
+          <div class="platform-info">
+            <div class="platform-name">Facebook</div>
+            <div class="platform-account">Bella Vista Restaurant</div>
+          </div>
+          <span class="platform-status connected">Connected</span>
+        </div>
+        <div class="platform-item">
+          <div class="platform-logo tiktok">🎵</div>
+          <div class="platform-info">
+            <div class="platform-name">TikTok</div>
+            <div class="platform-account">@bellavista_eats</div>
+          </div>
+          <span class="platform-status connected">Connected</span>
+        </div>
+        <div class="platform-item">
+          <div class="platform-logo x">𝕏</div>
+          <div class="platform-info">
+            <div class="platform-name">X (Twitter)</div>
+            <div class="platform-account">Not connected</div>
+          </div>
+          <span class="platform-status connect">Connect</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Preferences -->
+    <div class="settings-section">
+      <div class="section-title">Preferences</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon">🔔</div>
+          <div class="settings-content">
+            <div class="settings-label">Push Notifications</div>
+            <div class="settings-sublabel">Get alerts for scheduled posts</div>
+          </div>
+          <div class="toggle active"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">📧</div>
+          <div class="settings-content">
+            <div class="settings-label">Email Reports</div>
+            <div class="settings-sublabel">Weekly performance summary</div>
+          </div>
+          <div class="toggle active"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🌙</div>
+          <div class="settings-content">
+            <div class="settings-label">Dark Mode</div>
+            <div class="settings-sublabel">Match system setting</div>
+          </div>
+          <div class="toggle"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon bronze">🌐</div>
+          <div class="settings-content">
+            <div class="settings-label">Language</div>
+          </div>
+          <span class="settings-value">English</span>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon bronze">🕐</div>
+          <div class="settings-content">
+            <div class="settings-label">Time Zone</div>
+          </div>
+          <span class="settings-value">EST</span>
+          <span class="settings-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- AI Settings -->
+    <div class="settings-section">
+      <div class="section-title">AI Preferences</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon">✨</div>
+          <div class="settings-content">
+            <div class="settings-label">AI Writing Style</div>
+            <div class="settings-sublabel">Casual & Friendly</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🎨</div>
+          <div class="settings-content">
+            <div class="settings-label">Image Generation</div>
+            <div class="settings-sublabel">Auto-suggest visuals</div>
+          </div>
+          <div class="toggle active"></div>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">📊</div>
+          <div class="settings-content">
+            <div class="settings-label">Smart Scheduling</div>
+            <div class="settings-sublabel">Optimize post timing</div>
+          </div>
+          <div class="toggle active"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Subscription -->
+    <div class="settings-section">
+      <div class="section-title">Subscription</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon">💎</div>
+          <div class="settings-content">
+            <div class="settings-label">Pro Plan</div>
+            <div class="settings-sublabel">$29/mo · Renews Feb 28</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon bronze">📄</div>
+          <div class="settings-content">
+            <div class="settings-label">Billing History</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Support -->
+    <div class="settings-section">
+      <div class="section-title">Support</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon">❓</div>
+          <div class="settings-content">
+            <div class="settings-label">Help Center</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">💬</div>
+          <div class="settings-content">
+            <div class="settings-label">Contact Support</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">⭐</div>
+          <div class="settings-content">
+            <div class="settings-label">Rate the App</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Account Actions -->
+    <div class="settings-section">
+      <div class="settings-group">
+        <div class="settings-item">
+          <div class="settings-icon">🚪</div>
+          <div class="settings-content">
+            <div class="settings-label">Sign Out</div>
+          </div>
+        </div>
+        <div class="settings-item danger">
+          <div class="settings-icon danger">🗑️</div>
+          <div class="settings-content">
+            <div class="settings-label">Delete Account</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Version -->
+    <div class="version-info">
+      SocialChef <span class="version">v2.1.0</span><br>
+      Made with ❤️ for restaurants
+    </div>
+  </div>
+  
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📝</span>
+      <span>Posts</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📅</span>
+      <span>Schedule</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">🍽️</span>
+      <span>Venues</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </div>
+</body>
+</html>

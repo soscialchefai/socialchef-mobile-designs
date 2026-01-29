@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Restaurants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #f3ece0;
+      --bg-secondary: #faf6ed;
+      --bg-elevated: #e0d7c7;
+      --gold-primary: #1a4d3a;
+      --gold-light: #2d6b52;
+      --bronze: #8B5A2B;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4a4a4a;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(139, 90, 43, 0.15);
+      --glass-bg: rgba(250, 246, 237, 0.85);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .header-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-primary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+    }
+    
+    .content {
+      padding: 0 20px;
+      padding-bottom: 120px;
+    }
+    
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 14px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+    }
+    
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .filter-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    /* Filter Chips */
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    
+    .chip {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    
+    .chip.active {
+      background: var(--gold-primary);
+      color: white;
+      border-color: var(--gold-primary);
+    }
+    
+    /* Stats Summary */
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    
+    .summary-item {
+      text-align: center;
+    }
+    
+    .summary-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+    
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    
+    /* Restaurant Cards */
+    .restaurant-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+    }
+    
+    .restaurant-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    
+    .restaurant-details {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .restaurant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    
+    .restaurant-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .status-badge.active {
+      background: rgba(30, 122, 61, 0.12);
+      color: #1e7a3d;
+    }
+    
+    .status-badge.paused {
+      background: rgba(255, 152, 0, 0.12);
+      color: #f57c00;
+    }
+    
+    .status-badge.setup {
+      background: rgba(139, 90, 43, 0.12);
+      color: var(--bronze);
+    }
+    
+    .restaurant-type {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    
+    .restaurant-stats {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .mini-stat {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    
+    .mini-stat span {
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+    
+    .restaurant-platforms {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    
+    .platform-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    
+    .platform-dot.instagram { background: linear-gradient(45deg, #f09433, #dc2743); }
+    .platform-dot.facebook { background: #1877f2; }
+    .platform-dot.tiktok { background: #000; }
+    .platform-dot.x { background: #000; }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+    }
+    
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+    
+    .empty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .empty-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      background: var(--gold-primary);
+      color: white;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 375px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px 34px;
+      display: flex;
+      justify-content: space-around;
+    }
+    
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 10px;
+    }
+    
+    .nav-item.active {
+      color: var(--gold-primary);
+    }
+    
+    .nav-icon {
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="header">
+    <h1>My Venues</h1>
+    <button class="header-btn">+</button>
+  </div>
+  
+  <div class="content">
+    <!-- Search -->
+    <div class="search-bar">
+      <input type="text" class="search-input" placeholder="🔍 Search venues...">
+      <button class="filter-btn">⚙️</button>
+    </div>
+    
+    <!-- Filter Chips -->
+    <div class="filter-chips">
+      <div class="chip active">All (3)</div>
+      <div class="chip">Active (2)</div>
+      <div class="chip">Paused (1)</div>
+      <div class="chip">Setup (0)</div>
+    </div>
+    
+    <!-- Stats Summary -->
+    <div class="stats-summary">
+      <div class="summary-item">
+        <div class="summary-value">3</div>
+        <div class="summary-label">Venues</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">47</div>
+        <div class="summary-label">Posts</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">12.4K</div>
+        <div class="summary-label">Engagement</div>
+      </div>
+    </div>
+    
+    <!-- Restaurant Cards -->
+    <div class="restaurant-card">
+      <div class="restaurant-avatar">🍝</div>
+      <div class="restaurant-details">
+        <div class="restaurant-header">
+          <div class="restaurant-name">Bella Vista</div>
+          <span class="status-badge active">Active</span>
+        </div>
+        <div class="restaurant-type">Italian Fine Dining</div>
+        <div class="restaurant-stats">
+          <div class="mini-stat">📝 <span>24</span> posts</div>
+          <div class="mini-stat">❤️ <span>8.2K</span></div>
+        </div>
+        <div class="restaurant-platforms">
+          <div class="platform-dot instagram">📷</div>
+          <div class="platform-dot facebook">📘</div>
+          <div class="platform-dot tiktok">🎵</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="restaurant-card">
+      <div class="restaurant-avatar">🍣</div>
+      <div class="restaurant-details">
+        <div class="restaurant-header">
+          <div class="restaurant-name">Sakura Sushi</div>
+          <span class="status-badge active">Active</span>
+        </div>
+        <div class="restaurant-type">Japanese Cuisine</div>
+        <div class="restaurant-stats">
+          <div class="mini-stat">📝 <span>18</span> posts</div>
+          <div class="mini-stat">❤️ <span>3.1K</span></div>
+        </div>
+        <div class="restaurant-platforms">
+          <div class="platform-dot instagram">📷</div>
+          <div class="platform-dot facebook">📘</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="restaurant-card">
+      <div class="restaurant-avatar">🌮</div>
+      <div class="restaurant-details">
+        <div class="restaurant-header">
+          <div class="restaurant-name">Casa Mexicana</div>
+          <span class="status-badge paused">Paused</span>
+        </div>
+        <div class="restaurant-type">Mexican Street Food</div>
+        <div class="restaurant-stats">
+          <div class="mini-stat">📝 <span>5</span> posts</div>
+          <div class="mini-stat">❤️ <span>1.1K</span></div>
+        </div>
+        <div class="restaurant-platforms">
+          <div class="platform-dot instagram">📷</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📝</span>
+      <span>Posts</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">📅</span>
+      <span>Schedule</span>
+    </div>
+    <div class="nav-item active">
+      <span class="nav-icon">🍽️</span>
+      <span>Venues</span>
+    </div>
+    <div class="nav-item">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </div>
+  </div>
+</body>
+</html>

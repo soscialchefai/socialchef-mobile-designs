@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>SocialChef Mobile - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #f3ece0;
+      --bg-secondary: #faf6ed;
+      --gold-primary: #1a4d3a;
+      --gold-light: #2d6b52;
+      --bronze: #8B5A2B;
+      --text-primary: #1f1f1f;
+      --text-secondary: #4a4a4a;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(139, 90, 43, 0.15);
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      width: 375px;
+      min-height: 812px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .status-bar {
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .logo-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: var(--gold-primary);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 24px;
+    }
+    
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .tagline {
+      font-size: 16px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
+    .form-section {
+      padding: 0 24px 40px;
+    }
+    
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    .input-group {
+      margin-bottom: 16px;
+    }
+    
+    .input-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+    
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .forgot-link {
+      text-align: right;
+      margin-bottom: 24px;
+    }
+    
+    .forgot-link a {
+      font-size: 14px;
+      color: var(--gold-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .btn-primary {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold-primary);
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+    
+    .divider-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .btn-social {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    
+    .btn-social.apple {
+      background: #000;
+      color: white;
+      border: none;
+    }
+    
+    .signup-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+    
+    .signup-link a {
+      color: var(--gold-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <span>9:41</span>
+    <span>📶 🔋</span>
+  </div>
+  
+  <div class="logo-section">
+    <div class="logo">🍳</div>
+    <div class="brand-name">SocialChef</div>
+    <div class="tagline">AI-powered marketing for<br>every industry</div>
+  </div>
+  
+  <div class="form-section">
+    <div class="form-title">Welcome Back</div>
+    
+    <div class="input-group">
+      <label class="input-label">Email</label>
+      <input type="email" class="input-field" placeholder="your@email.com">
+    </div>
+    
+    <div class="input-group">
+      <label class="input-label">Password</label>
+      <input type="password" class="input-field" placeholder="••••••••">
+    </div>
+    
+    <div class="forgot-link">
+      <a href="#">Forgot password?</a>
+    </div>
+    
+    <button class="btn-primary">Sign In</button>
+    
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-text">or continue with</span>
+      <div class="divider-line"></div>
+    </div>
+    
+    <div class="social-buttons">
+      <button class="btn-social apple">
+        <span>🍎</span> Continue with Apple
+      </button>
+      <button class="btn-social">
+        <span>🔵</span> Continue with Google
+      </button>
+      <button class="btn-social">
+        <span>✉️</span> Magic Link
+      </button>
+    </div>
+    
+    <div class="signup-link">
+      Don't have an account? <a href="#">Sign Up</a>
+    </div>
+  </div>
+</body>
+</html>
